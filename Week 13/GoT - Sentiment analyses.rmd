@@ -259,7 +259,7 @@ ipcc_summary <- ipcc_afinn %>%
 ipcc_summary 
 ```
 
-The mean and median indicate *slightly* positive overall sentiments based on the AFINN lexicon. 
+The mean and median indicate *slightly* negative overall sentiments based on the AFINN lexicon. 
 
 ### NRC lexicon for sentiment analysis
 
@@ -308,7 +308,7 @@ ipcc_nrc_n5 <- ipcc_nrc %>%
   ungroup()
 
 ipcc_nrc_gg <- ggplot(data = ipcc_nrc_n5, aes(x = reorder(word,n), y = n, fill = sentiment)) +
-  geom_col(show.legend = FALSE) +
+  geom_col(show.legend = TRUE) +
   facet_wrap(~sentiment, ncol = 2, scales = "free") +
   coord_flip() +
   theme_minimal() +
